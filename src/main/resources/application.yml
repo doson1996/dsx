@@ -1,0 +1,15 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  ai:
+    dashscope:
+      api-key: ${AI_API_KEY}
+      chat:
+        options:
+          model: qwen-plus-1220
