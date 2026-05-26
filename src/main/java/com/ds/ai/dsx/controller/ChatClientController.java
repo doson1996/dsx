@@ -28,4 +28,9 @@ public class ChatClientController {
         return chatClientService.stream(question);
     }
 
+    @GetMapping("offer")
+    public Flux<String> offer(String username) {
+        return chatClientService.offer(username);
+    }
+
 }

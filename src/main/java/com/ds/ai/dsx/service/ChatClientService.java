@@ -23,4 +23,12 @@ public interface ChatClientService {
      */
     Flux<String> stream(String question);
 
+    /**
+     * 大模型生成offer
+     *
+     * @param username
+     * @return
+     */
+    Flux<String> offer(String username);
+
 }
