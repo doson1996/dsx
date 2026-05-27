@@ -1,6 +1,6 @@
 package com.ds.ai.dsx.controller;
 
-import com.ds.ai.dsx.common.Result;
+import com.ds.ai.dsx.common.result.Result;
 import com.ds.ai.dsx.service.ChatClientService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.GetMapping;

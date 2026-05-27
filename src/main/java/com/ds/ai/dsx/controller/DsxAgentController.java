@@ -1,7 +1,7 @@
 package com.ds.ai.dsx.controller;
 
 import com.alibaba.cloud.ai.graph.NodeOutput;
-import com.ds.ai.dsx.common.Result;
+import com.ds.ai.dsx.common.result.Result;
 import com.ds.ai.dsx.service.AgentService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.GetMapping;

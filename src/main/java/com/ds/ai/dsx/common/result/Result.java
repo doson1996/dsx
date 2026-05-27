@@ -1,4 +1,4 @@
-package com.ds.ai.dsx.common;
+package com.ds.ai.dsx.common.result;
 
 import lombok.Data;
 import org.springframework.http.HttpStatus;

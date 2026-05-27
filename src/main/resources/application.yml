@@ -6,27 +6,25 @@ server:
       enabled: true
       force: true
 
-dsx:
-  model: gpt-3.5-turbo
-
 spring:
   ai:
     # LM Studio
     openai:
-      api-key: sk-lm-QVicfpKL:thgcqqmOEn0deXlAk5U9
+      # 台式 sk-lm-p0GJlcJ5:HomceYducQcHfis4dMu5 小主机 sk-lm-QVicfpKL:thgcqqmOEn0deXlAk5U9
+      api-key: sk-lm-p0GJlcJ5:HomceYducQcHfis4dMu5
       #      base-url: http://localhost:1234
       chat:
         options:
+          # 台式 qwen3.6-35b-a3b-ud 小主机 liquid/lfm2.5-1.2b
           model: liquid/lfm2.5-1.2b
         base-url: http://localhost:1234
         completions-path: /v1/chat/completions
-        api-key: sk-lm-QVicfpKL:thgcqqmOEn0deXlAk5U9
+        api-key: sk-lm-p0GJlcJ5:HomceYducQcHfis4dMu5
     dashscope:
       api-key: ${AI_API_KEY}
       chat:
         options:
           model: qwen-plus-1220
-        enabled: false
     model:
       # 选择使用的模型 dashscope openai
       chat: dashscope
