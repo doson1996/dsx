@@ -28,3 +28,9 @@ spring:
     model:
       # 选择使用的模型 dashscope openai
       chat: dashscope
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: dsx
+
