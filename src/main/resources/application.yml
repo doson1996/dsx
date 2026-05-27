@@ -6,10 +6,27 @@ server:
       enabled: true
       force: true
 
+dsx:
+  model: gpt-3.5-turbo
+
 spring:
   ai:
+    # LM Studio
+    openai:
+      api-key: sk-lm-QVicfpKL:thgcqqmOEn0deXlAk5U9
+      #      base-url: http://localhost:1234
+      chat:
+        options:
+          model: liquid/lfm2.5-1.2b
+        base-url: http://localhost:1234
+        completions-path: /v1/chat/completions
+        api-key: sk-lm-QVicfpKL:thgcqqmOEn0deXlAk5U9
     dashscope:
       api-key: ${AI_API_KEY}
       chat:
         options:
           model: qwen-plus-1220
+        enabled: false
+    model:
+      # 选择使用的模型 dashscope openai
+      chat: dashscope

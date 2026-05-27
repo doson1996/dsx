@@ -14,8 +14,8 @@ import org.springframework.context.annotation.Configuration;
 public class LLMConfiguration {
 
     @Bean
-    public ChatClient chatClient(ChatModel dashScopeChatModel) {
-        return ChatClient.builder(dashScopeChatModel).build();
+    public ChatClient chatClient(ChatModel chatModel) {
+        return ChatClient.builder(chatModel).build();
     }
 
 }
