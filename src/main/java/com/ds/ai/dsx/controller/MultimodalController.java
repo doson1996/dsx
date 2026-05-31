@@ -23,4 +23,9 @@ public class MultimodalController {
         return multimodalService.text2Image(text);
     }
 
+    @GetMapping("text2Video")
+    public String text2Video(String text) {
+        return multimodalService.text2Video(text);
+    }
+
 }

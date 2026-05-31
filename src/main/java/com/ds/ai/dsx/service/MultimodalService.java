@@ -15,4 +15,12 @@ public interface MultimodalService {
      */
     String text2Image(String text);
 
+    /**
+     * 文本转视频
+     *
+     * @param text
+     * @return
+     */
+    String text2Video(String text);
+
 }
