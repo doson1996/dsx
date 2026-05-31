@@ -33,8 +33,16 @@ spring:
         api-key: ${AI_API_KEY}
         options:
           model: wanx-v1
+      embedding:
+        api-key: ${AI_API_KEY}
+        options:
+          model: text-embedding-v1
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: Qwen3.6-35B
     model:
-      # 选择使用的模型 dashscope openai
+      # 选择使用的模型 dashscope openai ollama
       chat: dashscope
       image: dashscope
   data:
