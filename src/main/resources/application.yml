@@ -33,6 +33,10 @@ spring:
         api-key: ${AI_API_KEY}
         options:
           model: wanx-v1
+      video:
+        options:
+          # wan2.7-t2v-2026-04-25
+          model: wanx2.1-t2v-plus
       embedding:
         api-key: ${AI_API_KEY}
         options:
@@ -45,6 +49,8 @@ spring:
       # 选择使用的模型 dashscope openai ollama
       chat: dashscope
       image: dashscope
+      embedding: dashscope
+
   data:
     mongodb:
       host: localhost

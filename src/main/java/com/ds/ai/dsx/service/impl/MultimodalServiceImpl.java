@@ -49,10 +49,10 @@ public class MultimodalServiceImpl implements MultimodalService {
     @Override
     public String text2Video(String text) {
         DashScopeVideoOptions.ParametersOptions parametersOptions = DashScopeVideoOptions.ParametersOptions.builder()
-                .resolution("1080P")
+                .resolution("720P")
                 .ratio("16:9")
                 // 视频时长（秒）
-                .duration(10)
+                .duration(5)
                 .promptExtend(true)
                 .build();
 
