@@ -6,54 +6,5 @@ server:
       enabled: true
       force: true
 
-spring:
-  ai:
-    # LM Studio
-    openai:
-      # 台式 sk-lm-p0GJlcJ5:HomceYducQcHfis4dMu5 小主机 sk-lm-QVicfpKL:thgcqqmOEn0deXlAk5U9
-      # mac sk-lm-dveTVRkB:O68uF2pBiocaSLgub7IT
-      api-key: sk-lm-dveTVRkB:O68uF2pBiocaSLgub7IT
-      #      base-url: http://localhost:1234
-      chat:
-        options:
-          # 台式 qwen3.6-35b-a3b-ud 小主机/mac liquid/lfm2.5-1.2b
-          model: liquid/lfm2.5-1.2b
-        base-url: http://localhost:1234
-        completions-path: /v1/chat/completions
-        api-key: sk-lm-dveTVRkB:O68uF2pBiocaSLgub7IT
-    dashscope:
-      api-key: ${AI_API_KEY}
-      chat:
-        # https://api.dashscope.com/api/v1/chat/completions
-        base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
-        options:
-          #qwen-plus-1220
-          model: qwen3.5-omni-plus-2026-03-15
-      image:
-        api-key: ${AI_API_KEY}
-        options:
-          model: wanx-v1
-      video:
-        options:
-          # wan2.7-t2v-2026-04-25
-          model: wanx2.1-t2v-plus
-      embedding:
-        api-key: ${AI_API_KEY}
-        options:
-          model: text-embedding-v1
-    ollama:
-      base-url: http://localhost:11434
-      chat:
-        model: Qwen3.6-35B
-    model:
-      # 选择使用的模型 dashscope openai ollama
-      chat: dashscope
-      image: dashscope
-      embedding: dashscope
 
-  data:
-    mongodb:
-      host: localhost
-      port: 27017
-      database: dsx
 

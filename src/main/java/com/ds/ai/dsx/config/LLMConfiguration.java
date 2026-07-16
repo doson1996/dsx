@@ -1,9 +1,8 @@
 package com.ds.ai.dsx.config;
 
-import com.ds.ai.dsx.llm.memory.BotChatMemory;
+import dev.langchain4j.community.model.dashscope.QwenChatModel;
+import dev.langchain4j.model.chat.ChatModel;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -14,14 +13,18 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class LLMConfiguration {
 
+    /**
+     * 千问大模型
+     *
+     * @return
+     */
     @Bean
-    public ChatClient chatClient(ChatModel chatModel) {
-        return ChatClient.builder(chatModel).build();
+    public ChatModel qwenChatModel() {
+        return QwenChatModel.builder()
+                .apiKey(System.getProperty("AI_API_KEY"))
+                .modelName("qwen-plus-1220")
+                .build();
     }
 
-    @Bean
-    public BotChatMemory botChatMemory() {
-        return new BotChatMemory();
-    }
 
 }

@@ -1,11 +1,11 @@
 package com.ds.ai.dsx.service.impl;
 
 import com.ds.ai.dsx.service.ChatService;
+import dev.langchain4j.model.chat.ChatModel;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import reactor.core.publisher.Flux;
 
 /**
  * @author ds
@@ -16,16 +16,12 @@ import reactor.core.publisher.Flux;
 @Service
 public class ChatServiceImpl implements ChatService {
 
-    @Resource
+    @Autowired
     private ChatModel chatModel;
 
     @Override
     public String call(String question) {
-        return chatModel.call(question);
+        return chatModel.chat(question);
     }
 
-    @Override
-    public Flux<String> stream(String question) {
-        return chatModel.stream(question);
-    }
 }

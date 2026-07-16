@@ -6,7 +6,6 @@ import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Flux;
 
 /**
  * @author ds
@@ -23,11 +22,6 @@ public class ChatController {
     @GetMapping("call")
     public Result<String> call(String question) {
         return Result.success(chatService.call(question));
-    }
-
-    @GetMapping("stream")
-    public Flux<String> stream(String question) {
-        return chatService.stream(question);
     }
 
 }
