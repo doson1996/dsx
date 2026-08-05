@@ -1,5 +1,7 @@
 package com.ds.ai.dsx.service;
 
+import reactor.core.publisher.Flux;
+
 /**
  * @author ds
  * @date 2026/5/25
@@ -14,5 +16,13 @@ public interface ChatService {
      * @return
      */
     String call(String question);
+
+    /**
+     * 流式输出
+     *
+     * @param question
+     * @return
+     */
+    Flux<String> stream(String question);
 
 }
