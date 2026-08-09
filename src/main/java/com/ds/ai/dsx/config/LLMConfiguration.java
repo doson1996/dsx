@@ -2,11 +2,17 @@ package com.ds.ai.dsx.config;
 
 import dev.langchain4j.community.model.dashscope.QwenChatModel;
 import dev.langchain4j.community.model.dashscope.QwenStreamingChatModel;
+import dev.langchain4j.memory.ChatMemory;
+import dev.langchain4j.memory.chat.ChatMemoryProvider;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.StreamingChatModel;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * @author ds
@@ -36,5 +42,13 @@ public class LLMConfiguration {
                 .build();
     }
 
+    @Bean
+    public ChatMemoryProvider chatMemoryProvider() {
+        Map<String, ChatMemory> chatMemoryMap = new ConcurrentHashMap<>();
+        return userId ->
+                chatMemoryMap.computeIfAbsent((String) userId, k -> MessageWindowChatMemory.builder()
+                .maxMessages(10)
+                .build());
+    }
 
 }

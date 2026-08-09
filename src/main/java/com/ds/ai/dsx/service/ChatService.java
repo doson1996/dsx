@@ -25,4 +25,13 @@ public interface ChatService {
      */
     Flux<String> stream(String question);
 
+    /**
+     * 带记忆对话
+     *
+     * @param userId
+     * @param question
+     * @return
+     */
+    String memory(String userId, String question);
+
 }

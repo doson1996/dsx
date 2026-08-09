@@ -30,4 +30,9 @@ public class ChatController {
         return chatService.stream(question);
     }
 
+    @GetMapping("memory")
+    public Result<String> memory(String userId, String question) {
+        return Result.success(chatService.memory(userId, question));
+    }
+
 }

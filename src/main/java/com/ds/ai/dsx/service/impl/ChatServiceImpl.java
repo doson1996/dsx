@@ -1,6 +1,9 @@
 package com.ds.ai.dsx.service.impl;
 
 import com.ds.ai.dsx.service.ChatService;
+import dev.langchain4j.chain.ConversationalChain;
+import dev.langchain4j.memory.ChatMemory;
+import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
@@ -24,6 +27,9 @@ public class ChatServiceImpl implements ChatService {
 
     @Autowired
     private StreamingChatModel streamingChatModel;
+
+    @Autowired
+    private ChatMemoryProvider chatMemoryProvider;
 
     @Override
     public String call(String question) {
@@ -49,6 +55,17 @@ public class ChatServiceImpl implements ChatService {
                 fluxSink.error(throwable);
             }
         }));
+    }
+
+    @Override
+    public String memory(String userId, String question) {
+        ChatMemory chatMemory = chatMemoryProvider.get(userId);
+        ConversationalChain conversationalChain = ConversationalChain.builder()
+                .chatModel(chatModel)
+                .chatMemory(chatMemory)
+                .build();
+
+        return conversationalChain.execute(question);
     }
 
 }
